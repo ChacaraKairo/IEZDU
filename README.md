@@ -1,50 +1,57 @@
-# Welcome to your Expo app 👋
+# IESDU
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+IESDU é um aplicativo mobile offline-first para organização de tarefas, rotinas e foco diário.
 
-## Get started
+O objetivo do projeto é criar uma ferramenta simples, leve e personalizável para ajudar o usuário a organizar listas, criar tarefas, acompanhar o que precisa ser feito hoje e decidir qual tarefa deve ser concluída primeiro.
 
-1. Install dependencies
+## Objetivo do app
 
-   ```bash
-   npm install
-   ```
+O IESDU foi pensado para ser mais do que um to-do app básico.
 
-2. Start the app
+A ideia central é permitir que o usuário organize tarefas com flexibilidade, usando listas, datas herdadas, datas específicas, tarefas recorrentes, lembretes, fila de prioridade e backup manual.
 
-   ```bash
-   npx expo start
-   ```
+## Principais funcionalidades planejadas
 
-In the output, you'll find options to open the app in a
+- Criação de listas
+- Criação de tarefas
+- Tarefas com data própria
+- Listas com data padrão
+- Data efetiva da tarefa
+- Tela Hoje
+- Tarefas atrasadas
+- Tarefas próximas
+- Tela Foco
+- Motor de prioridade local
+- Quebra de tarefas grandes em passos menores
+- Grupos de tarefas
+- Tarefas recorrentes
+- Lembretes locais
+- Tags para listas
+- Temas visuais
+- Avatar companion opcional
+- Backup manual em JSON
+- Analytics opcional com consentimento
+- Funcionamento offline
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Stack inicial
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- SQLite local
+- date-fns
+- Zod
+- React Hook Form
 
-## Get a fresh project
+## Arquitetura
 
-When you're ready, run:
+O app seguirá uma arquitetura em camadas:
 
-```bash
-npm run reset-project
+```txt
+Screen
+→ Hook
+→ Service
+→ Repository
+→ SQLite
 ```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
