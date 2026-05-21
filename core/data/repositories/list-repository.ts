@@ -7,7 +7,7 @@ import { ListSummaryRow, mapList, mapListSummary } from '../mappers';
 export async function ensureDefaultList() {
   const db = await getDatabase();
   const count = await db.getFirstAsync<{ total: number }>(
-    'SELECT COUNT(*) as total FROM lists WHERE deleted_at IS NULL',
+    'SELECT COUNT(*) as total FROM lists WHERE deleted_at IS NULL AND archived_at IS NULL',
   );
 
   if (!count?.total) {
@@ -23,8 +23,8 @@ export async function listSummaries(): Promise<ListSummary[]> {
       COUNT(tasks.id) as total_tasks,
       COALESCE(SUM(CASE WHEN tasks.completed = 1 THEN 1 ELSE 0 END), 0) as completed_tasks
     FROM lists
-    LEFT JOIN tasks ON tasks.list_id = lists.id AND tasks.deleted_at IS NULL
-    WHERE lists.deleted_at IS NULL
+    LEFT JOIN tasks ON tasks.list_id = lists.id AND tasks.deleted_at IS NULL AND tasks.archived_at IS NULL
+    WHERE lists.deleted_at IS NULL AND lists.archived_at IS NULL
     GROUP BY lists.id
     ORDER BY lists.created_at ASC
   `);
@@ -35,7 +35,7 @@ export async function listSummaries(): Promise<ListSummary[]> {
 export async function findList(id: string): Promise<TaskList | null> {
   const db = await getDatabase();
   const row = await db.getFirstAsync<ListSummaryRow>(
-    'SELECT * FROM lists WHERE id = ? AND deleted_at IS NULL',
+    'SELECT * FROM lists WHERE id = ? AND deleted_at IS NULL AND archived_at IS NULL',
     id,
   );
 

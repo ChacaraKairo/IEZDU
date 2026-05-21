@@ -1,4 +1,4 @@
-# 17Plano de publicação
+﻿# 17Plano de publicação
 
 > Documento convertido automaticamente de `.docx` para Markdown para leitura por IA.
 
@@ -132,7 +132,7 @@ O nome ainda é provisório.
 
 Nome atual usado nos documentos:
 
-FlowTask
+IEZDU
 
 Antes de publicar, definir nome final.
 
@@ -382,7 +382,7 @@ Um app de tarefas offline que ajuda você a decidir o que fazer primeiro.
 
 # 12. Descrição completa — rascunho
 
-FlowTask é um organizador de tarefas simples, offline e personalizável.
+IEZDU é um organizador de tarefas simples, offline e personalizável.
 
 Crie listas, organize tarefas, defina datas, acompanhe tarefas recorrentes e veja o que precisa ser feito hoje.
 
@@ -418,7 +418,7 @@ Privacidade:
 
 Seus dados principais ficam no seu dispositivo. O app não coleta o conteúdo das suas tarefas, listas, tags ou observações. Analytics, se usado, é opcional e serve apenas para entender o uso geral do app.
 
-FlowTask foi criado para quem quer uma ferramenta leve, direta e sem assinatura para organizar melhor o dia.
+IEZDU foi criado para quem quer uma ferramenta leve, direta e sem assinatura para organizar melhor o dia.
 
 # 13. Screenshots da loja
 
@@ -888,7 +888,7 @@ suporte@seudominio.com
 
 Se não houver domínio:
 
-flowtask.app@gmail.com
+IEZDU.app@gmail.com
 
 ## O que responder
 

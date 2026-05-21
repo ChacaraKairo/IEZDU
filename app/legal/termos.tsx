@@ -7,9 +7,9 @@ export default function TermsScreen() {
     <Screen>
       <Heading title="Termos de uso" subtitle="Atualizado em 15 de maio de 2026." />
       <Card>
-        <BodyText>O IEZDU é um organizador pessoal offline-first. Ele ajuda a planejar tarefas, mas não garante produtividade, prazos ou resultados específicos.</BodyText>
-        <BodyText>Sem sincronização em nuvem no MVP, a recuperação de dados depende do backup manual exportado pelo usuário.</BodyText>
-        <BodyText>O app não deve ser usado como único registro para informações críticas sem uma rotina própria de backup.</BodyText>
+        <BodyText>O IEZDU e um organizador pessoal offline-first. Ele ajuda a planejar tarefas, mas nao garante produtividade, prazos ou resultados especificos.</BodyText>
+        <BodyText>Sem sincronizacao em nuvem no MVP, a recuperacao de dados depende do backup manual exportado pelo usuario.</BodyText>
+        <BodyText>O app nao deve ser usado como unico registro para informacoes criticas sem uma rotina propria de backup.</BodyText>
       </Card>
     </Screen>
   );

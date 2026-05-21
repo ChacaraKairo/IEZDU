@@ -154,6 +154,68 @@ const migrations = [
       CREATE INDEX IF NOT EXISTS idx_analytics_events_status ON analytics_events_queue(status);
     `,
   },
+  {
+    version: 2,
+    name: 'missing_indexes',
+    sql: `
+      CREATE INDEX IF NOT EXISTS idx_tasks_group_id ON tasks(group_id);
+      CREATE INDEX IF NOT EXISTS idx_task_groups_deleted_at ON task_groups(deleted_at);
+      CREATE INDEX IF NOT EXISTS idx_recurrence_rules_task_id ON recurrence_rules(task_id);
+      CREATE INDEX IF NOT EXISTS idx_recurrence_rules_next_occurrence_at ON recurrence_rules(next_occurrence_at);
+      CREATE INDEX IF NOT EXISTS idx_recurrence_rules_active ON recurrence_rules(active);
+      CREATE INDEX IF NOT EXISTS idx_reminders_task_id ON reminders(task_id);
+      CREATE INDEX IF NOT EXISTS idx_reminders_remind_at ON reminders(remind_at);
+      CREATE INDEX IF NOT EXISTS idx_reminders_active ON reminders(active);
+      CREATE INDEX IF NOT EXISTS idx_list_tags_tag_id ON list_tags(tag_id);
+      CREATE INDEX IF NOT EXISTS idx_tags_deleted_at ON tags(deleted_at);
+      CREATE INDEX IF NOT EXISTS idx_tags_name ON tags(name);
+    `,
+  },
+  {
+    version: 3,
+    name: 'task_time_and_reminder_metadata',
+    sql: `
+      ALTER TABLE tasks ADD COLUMN specific_time TEXT;
+      ALTER TABLE reminders ADD COLUMN advance_minutes INTEGER NOT NULL DEFAULT 0;
+      ALTER TABLE reminders ADD COLUMN status TEXT NOT NULL DEFAULT 'scheduled';
+      CREATE INDEX IF NOT EXISTS idx_tasks_specific_time ON tasks(specific_time);
+      CREATE INDEX IF NOT EXISTS idx_reminders_status ON reminders(status);
+    `,
+  },
+  {
+    version: 4,
+    name: 'task_relationship_model',
+    sql: `
+      ALTER TABLE tasks ADD COLUMN parent_task_id TEXT;
+      ALTER TABLE tasks ADD COLUMN task_type TEXT NOT NULL DEFAULT 'task';
+      ALTER TABLE tasks ADD COLUMN status TEXT NOT NULL DEFAULT 'pending';
+      ALTER TABLE tasks ADD COLUMN blocked_reason TEXT;
+      ALTER TABLE tasks ADD COLUMN recurrence_template_id TEXT;
+
+      UPDATE tasks
+      SET status = CASE WHEN completed = 1 THEN 'completed' ELSE 'pending' END
+      WHERE status IS NULL OR status = 'pending';
+
+      CREATE TABLE IF NOT EXISTS task_relations (
+        id TEXT PRIMARY KEY,
+        source_task_id TEXT NOT NULL,
+        target_task_id TEXT NOT NULL,
+        relation_type TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        deleted_at TEXT,
+        FOREIGN KEY (source_task_id) REFERENCES tasks(id) ON DELETE CASCADE,
+        FOREIGN KEY (target_task_id) REFERENCES tasks(id) ON DELETE CASCADE
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_tasks_parent_task_id ON tasks(parent_task_id);
+      CREATE INDEX IF NOT EXISTS idx_tasks_task_type ON tasks(task_type);
+      CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
+      CREATE INDEX IF NOT EXISTS idx_tasks_recurrence_template_id ON tasks(recurrence_template_id);
+      CREATE INDEX IF NOT EXISTS idx_task_relations_source ON task_relations(source_task_id);
+      CREATE INDEX IF NOT EXISTS idx_task_relations_target ON task_relations(target_task_id);
+      CREATE INDEX IF NOT EXISTS idx_task_relations_type ON task_relations(relation_type);
+    `,
+  },
 ];
 
 export async function getDatabase() {

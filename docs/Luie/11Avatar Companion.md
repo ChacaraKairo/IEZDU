@@ -1,4 +1,4 @@
-# 11Avatar Companion
+﻿# 11Avatar Companion
 
 > Documento convertido automaticamente de `.docx` para Markdown para leitura por IA.
 
@@ -356,7 +356,7 @@ Mesmo que os avatares sejam embutidos no MVP, usar um modelo de manifesto ajuda 
 
 "version": 1,
 
-"author": "FlowTask",
+"author": "IEZDU",
 
 "source": "bundled",
 

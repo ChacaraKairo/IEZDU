@@ -1,4 +1,4 @@
-# 1Visao do Produto
+﻿# 1Visao do Produto
 
 > Documento convertido automaticamente de `.docx` para Markdown para leitura por IA.
 
@@ -6,7 +6,7 @@
 
 ## Nome provisório do projeto
 
-FlowTask
+IEZDU
 
 O nome ainda é provisório. Ele poderá ser alterado antes da publicação na loja.
 

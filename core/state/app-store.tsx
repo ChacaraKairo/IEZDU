@@ -6,6 +6,7 @@ import { allTasks } from '@/core/data/repositories/task-repository';
 import { getSettings, setSetting } from '@/core/data/repositories/settings-repository';
 import { AppSettings, ListSummary, TaskWithList } from '@/core/domain/types';
 import { getTheme } from '@/core/domain/theme';
+import { getDictionary } from '@/core/i18n';
 
 type AppContextValue = {
   loading: boolean;
@@ -24,6 +25,9 @@ const fallbackSettings: AppSettings = {
   activeAvatarId: 'guide',
   avatarEnabled: true,
   defaultViewMode: 'list',
+  language: 'pt-BR',
+  showTaskContentInNotifications: false,
+  defaultReminderAdvanceMinutes: 10,
   lastBackupAt: null,
   lastImportAt: null,
 };
@@ -93,4 +97,9 @@ export function useAppTheme() {
       },
     },
   };
+}
+
+export function useI18n() {
+  const { settings } = useAppStore();
+  return getDictionary(settings.language);
 }

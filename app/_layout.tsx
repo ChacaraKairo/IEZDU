@@ -13,12 +13,12 @@ function RootNavigator() {
   const { navigationTheme, activeTheme } = useAppTheme();
   return (
     <ThemeProvider value={navigationTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="listas/[id]" options={{ title: 'Lista' }} />
-        <Stack.Screen name="legal/privacidade" options={{ title: 'Privacidade' }} />
-        <Stack.Screen name="legal/termos" options={{ title: 'Termos de uso' }} />
-      </Stack>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="listas/[id]" options={{ title: 'Lista', headerBackTitle: 'Voltar' }} />
+        <Stack.Screen name="legal/privacidade" options={{ title: 'Privacidade', headerBackTitle: 'Voltar' }} />
+        <Stack.Screen name="legal/termos" options={{ title: 'Termos de uso', headerBackTitle: 'Voltar' }} />
+        </Stack>
       <StatusBar style={activeTheme.id === 'dark' ? 'light' : 'dark'} />
     </ThemeProvider>
   );
