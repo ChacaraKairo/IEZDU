@@ -1,4 +1,4 @@
-# 7Banco de dados local
+﻿# 7Banco de dados local
 
 > Documento convertido automaticamente de `.docx` para Markdown para leitura por IA.
 
@@ -1062,7 +1062,7 @@ No MVP, não é obrigatório incluir:
 
 {
 
-"app": "FlowTask",
+"app": "IEZDU",
 
 "backupVersion": 1,
 

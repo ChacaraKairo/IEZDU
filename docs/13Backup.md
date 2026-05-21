@@ -1,4 +1,4 @@
-# 13Backup
+﻿# 13Backup
 
 > Documento convertido automaticamente de `.docx` para Markdown para leitura por IA.
 
@@ -146,7 +146,7 @@ Formato base:
 
 {
 
-"app": "FlowTask",
+"app": "IEZDU",
 
 "backupVersion": 1,
 
@@ -178,7 +178,7 @@ Formato base:
 
 type BackupFile = {
 
-app: "FlowTask";
+app: "IEZDU";
 
 backupVersion: number;
 
@@ -212,11 +212,11 @@ O nome do arquivo deve ser claro e incluir data.
 
 Formato recomendado:
 
-flowtask-backup-YYYY-MM-DD-HH-mm.json
+IEZDU-backup-YYYY-MM-DD-HH-mm.json
 
 Exemplo:
 
-flowtask-backup-2026-04-26-10-30.json
+IEZDU-backup-2026-04-26-10-30.json
 
 # 8. Local de salvamento
 
@@ -858,7 +858,7 @@ Exemplo conceitual:
 
 const BackupFileSchema = z.object({
 
-app: z.literal("FlowTask"),
+app: z.literal("IEZDU"),
 
 backupVersion: z.number(),
 
